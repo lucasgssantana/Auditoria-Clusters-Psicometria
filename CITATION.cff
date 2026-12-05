@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite o artigo e o arquivamento no Zenodo."
+title: "Auditoria de clusterização em dados psicométricos: código e resultados"
+authors:
+  - family-names: "Santana"
+    given-names: "Lucas Gabriel Silva de"
+license: MIT
+repository-code: "https://github.com/lucasgssantana/Auditoria-Clusters-Psicometria"
+version: "1.0.0"
+date-released: "2026-12-05"

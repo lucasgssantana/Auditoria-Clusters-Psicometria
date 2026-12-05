@@ -1,0 +1,8 @@
+{
+  "title": "Auditoria de clusterização em dados psicométricos: código e resultados",
+  "upload_type": "software",
+  "creators": [{"name": "Santana, Lucas Gabriel Silva de"}],
+  "license": "MIT",
+  "keywords": ["clusterização", "psicometria", "simulação ADEMP", "análise de perfis latentes", "taxometria", "TreeSHAP"],
+  "description": "Código, resultados e roteiro de reprodução do tutorial 'Quando os clusters enganam'. Dados exclusivamente sintéticos."
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+saida*/
+validacao/dados_mclust/
+validacao/resultado_validacao.*
