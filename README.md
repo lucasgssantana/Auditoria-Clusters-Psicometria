@@ -54,7 +54,7 @@ tabelas no formato do artigo.
 
 ## Como citar
 
-Veja `CITATION.cff`. O DOI do arquivamento no Zenodo é informado no artigo.
+Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24853662
 
 ## Licença
 
