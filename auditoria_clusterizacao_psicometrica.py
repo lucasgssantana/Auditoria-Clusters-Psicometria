@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Auditoria Reproduzível da Clusterização em Dados Psicométricos (v5)
+Auditoria Reproduzível da Clusterização em Dados Psicométricos (v1.1.0)
 ===================================================================
 "Quando os clusters enganam: um protocolo reproduzível de auditoria da
 clusterização em dados psicométricos avaliado por simulação".
@@ -13,7 +13,7 @@ Núcleo validado preservado sem alteração desde a v4:
    (assert max_err < 1e-9);
  - MICE-PMM com 0,0% de valores fora da escala;
  - decomposição analítica exata de m(x) (< 1e-12);
- - LPA com BLRT/LMR-LRT (R=100, B_BLRT=100);
+ - LPA com BLRT (R=100, B_BLRT=100; mesmas configurações de ajuste no observado e nas reamostras);
  - Cenários E, F_A, F_B e benchmark Top-5.
 
 Novidades da v5 (correções cirúrgicas de alto ganho):
@@ -3236,7 +3236,7 @@ Chaves iniciadas por `_` são internas e nunca são exportadas.
 - **Resumo multi-réplica** (`_summ`): `R`, `median`, `q25`, `q75`, `mean`, `sd`, `mcse_mean`, `mcse_median`.
 
 ## 1. `metadata`
-- `version` (`"1.0.0"`), `smoke_test` (`bool`), `random_state` (42), `python_version`, `platform`.
+- `version` (`"1.1.0"`), `smoke_test` (`bool`), `random_state` (42), `python_version`, `platform`.
 - `backends`: `gmm_backend`, `rf_backend`, `ridge_backend`, `treeshap_backend`, `nested_cv_backend`
   (`"sklearn RidgeCV + LogisticRegressionCV"` ou `"numpy_inner_cv"`), `nonlinear_backend`
   (`"sklearn HistGradientBoosting"` ou `"numpy_exact_cart_rf"`).
@@ -3339,8 +3339,8 @@ Chaves iniciadas por `_` são internas e nunca são exportadas.
 
 ## 10. `lpa_blrt_lmr`
 - `config`: `R` (100), `B_blrt` (100), `n_init`, `n`, `p`.
-- `scenarios.{A|B|C|D}.{diag|tied}`: `{1_vs_2|2_vs_3}.{reject_rate_blrt, mcse_blrt, reject_rate_lmr, mcse_lmr}`,
-  `selected_k_{blrt,lmr}_prop`.
+- `scenarios.{A|B|C|D}.{diag|tied}`: `{1_vs_2|2_vs_3}.{reject_rate_blrt, mcse_blrt}`,
+  `selected_k_blrt_prop`. (O LMR-LRT foi retirado na v1.1.0: a versão anterior usava uma referência qui-quadrado que não é a de Lo et al., 2001.)
 
 ## 11. `sensitivity_np` (Tabela S1)
 - `config`, `config_n1000`.
@@ -3523,7 +3523,12 @@ def _sample_from_gmm_params(gmm_fit: Dict, n: int, rng: np.random.Generator) -> 
 
 
 def _lpa_blrt_lmr_single_rep(args: Tuple) -> Dict:
-    """Uma réplica de LPA (diag e tied) com BLRT e LMR-LRT ajustado para K=1 vs 2 e K=2 vs 3."""
+    """Uma réplica de LPA (diag e tied) com BLRT para K=1 vs 2 e K=2 vs 3.
+
+    v1.1.0: o ajuste observado e os ajustes nas reamostras usam a mesma função e as mesmas
+    configurações (n_init, max_iter, tol, reg_covar). O LMR-LRT foi retirado: a versão anterior
+    comparava a estatística ajustada a um qui-quadrado com gl = diferença de parâmetros, o que
+    não é a distribuição de referência de Lo, Mendell e Rubin (2001)."""
     scenario, rep_seed, n_obs, B_blrt, n_init = args
     item_meta, crit_meta = build_item_metadata()
     data = generate_scenario_data(scenario, item_meta, crit_meta, n=n_obs, seed=rep_seed)
@@ -3540,66 +3545,59 @@ def _lpa_blrt_lmr_single_rep(args: Tuple) -> Dict:
         cov_res = {}
         for k0, k1 in ((1, 2), (2, 3)):
             lrt_obs = max(0.0, 2.0 * (fits[k1]["ll"] - fits[k0]["ll"]))
-            df_diff = max(1, fits[k1]["n_params"] - fits[k0]["n_params"])
-            # LMR-LRT ajustado (Lo, Mendell & Rubin, 2001): fator 1 / (1 + df_diff / (n * ln(n)))
-            adj_factor = 1.0 + df_diff / (n_obs * np.log(n_obs))
-            lmr_adj_stat = lrt_obs / adj_factor
-            p_lmr = float(1.0 - stats.chi2.cdf(lmr_adj_stat, df=df_diff))
-
-            # BLRT (McLachlan & Peel, 2000; Nylund et al., 2007)
+            # BLRT (McLachlan, 1987; Nylund et al., 2007): reamostras ajustadas exatamente como o observado
             exceed = 0
             for b in range(B_blrt):
                 Zb = _sample_from_gmm_params(fits[k0], n_obs, rng)
-                _, _, _, ll0_b = fit_gmm(Zb, k=k0, cov_type=cov_t, n_init=min(5, n_init), max_iter=200, seed=rep_seed + 5000 + b * 10 + k0)
-                _, _, _, ll1_b = fit_gmm(Zb, k=k1, cov_type=cov_t, n_init=min(5, n_init), max_iter=200, seed=rep_seed + 5000 + b * 10 + k1)
+                ll0_b = _fit_gmm_with_sampler(Zb, k=k0, cov_type=cov_t, n_init=n_init, max_iter=300,
+                                              seed=rep_seed + 5000 + b * 10 + k0)["ll"]
+                ll1_b = _fit_gmm_with_sampler(Zb, k=k1, cov_type=cov_t, n_init=n_init, max_iter=300,
+                                              seed=rep_seed + 5000 + b * 10 + k1)["ll"]
                 lrt_b = max(0.0, 2.0 * (ll1_b - ll0_b))
                 if lrt_b >= lrt_obs:
                     exceed += 1
             p_blrt = float((1 + exceed) / (B_blrt + 1))
             cov_res[f"{k0}_vs_{k1}"] = {
-                "reject_lmr": int(p_lmr < 0.05),
                 "reject_blrt": int(p_blrt < 0.05),
                 "lrt_obs": float(lrt_obs),
-                "p_lmr": p_lmr,
                 "p_blrt": p_blrt,
             }
-        # Melhor K sequencial por BLRT e LMR-LRT
-        for crit in ("blrt", "lmr"):
-            if cov_res["1_vs_2"][f"reject_{crit}"] == 0:
-                cov_res[f"selected_k_{crit}"] = 1
-            elif cov_res["2_vs_3"][f"reject_{crit}"] == 0:
-                cov_res[f"selected_k_{crit}"] = 2
-            else:
-                cov_res[f"selected_k_{crit}"] = 3
+        # Melhor K sequencial por BLRT
+        if cov_res["1_vs_2"]["reject_blrt"] == 0:
+            cov_res["selected_k_blrt"] = 1
+        elif cov_res["2_vs_3"]["reject_blrt"] == 0:
+            cov_res["selected_k_blrt"] = 2
+        else:
+            cov_res["selected_k_blrt"] = 3
         out[cov_t] = cov_res
     return out
 
 
+def agregar_lpa_blrt(reps: List[Dict], R: int) -> Dict:
+    """Agrega as réplicas de _lpa_blrt_lmr_single_rep (taxas de rejeição, MCSE e K escolhido)."""
+    scen_agg = {}
+    for cov_t in ("diag", "tied"):
+        c_agg = {}
+        for pair in ("1_vs_2", "2_vs_3"):
+            r_blrt = float(np.mean([x[cov_t][pair]["reject_blrt"] for x in reps]))
+            c_agg[pair] = {
+                "reject_rate_blrt": r_blrt,
+                "mcse_blrt": float(np.sqrt(r_blrt * (1.0 - r_blrt) / R)),
+            }
+        ks = [x[cov_t]["selected_k_blrt"] for x in reps]
+        c_agg["selected_k_blrt_prop"] = {str(k): float(np.mean([v == k for v in ks])) for k in (1, 2, 3)}
+        scen_agg[cov_t] = c_agg
+    return scen_agg
+
+
 def run_lpa_blrt_lmr_experiment(R: int = LPA_R, B_blrt: int = LPA_B_BLRT,
                                 n_init: int = N_INIT_UNIFIED, n_workers: int = 4) -> Dict:
-    """Experimento LPA com BLRT e LMR-LRT ajustado nos 4 cenários (Tabela 3b)."""
+    """Experimento LPA com BLRT nos 4 cenários (Tabela 3). Nome mantido por compatibilidade."""
     res = {"config": {"R": R, "B_blrt": B_blrt, "n_init": n_init, "n": N_SAMPLES, "p": 22}, "scenarios": {}}
     for s_idx, scen in enumerate(("A", "B", "C", "D")):
         tasks = [(scen, RANDOM_STATE + 80000 + 1000 * s_idx + r, N_SAMPLES, B_blrt, n_init) for r in range(R)]
         reps = _parallel_map(_lpa_blrt_lmr_single_rep, tasks, n_workers, f"LPA/BLRT Cenário {scen}")
-
-        scen_agg = {}
-        for cov_t in ("diag", "tied"):
-            c_agg = {}
-            for pair in ("1_vs_2", "2_vs_3"):
-                r_blrt = float(np.mean([x[cov_t][pair]["reject_blrt"] for x in reps]))
-                r_lmr = float(np.mean([x[cov_t][pair]["reject_lmr"] for x in reps]))
-                c_agg[pair] = {
-                    "reject_rate_blrt": r_blrt,
-                    "mcse_blrt": float(np.sqrt(r_blrt * (1.0 - r_blrt) / R)),
-                    "reject_rate_lmr": r_lmr,
-                    "mcse_lmr": float(np.sqrt(r_lmr * (1.0 - r_lmr) / R)),
-                }
-            for crit in ("blrt", "lmr"):
-                ks = [x[cov_t][f"selected_k_{crit}"] for x in reps]
-                c_agg[f"selected_k_{crit}_prop"] = {str(k): float(np.mean([v == k for v in ks])) for k in (1, 2, 3)}
-            scen_agg[cov_t] = c_agg
-        res["scenarios"][scen] = scen_agg
+        res["scenarios"][scen] = agregar_lpa_blrt(reps, R)
     return res
 
 
@@ -4378,7 +4376,7 @@ V4_REGRESSION = {  # valores oficiais de audit_results_v4.json (caminho l2 fixo 
 
 
 def run_unit_tests(verbose: bool = True) -> Tuple[int, List[Dict]]:
-    """Executa a suíte de testes v5. Retorna (n_falhas, registros)."""
+    """Executa a suíte de testes. Retorna (n_falhas, registros)."""
     item_meta, crit_meta = build_item_metadata()
     records: List[Dict] = []
     cache: Dict = {}
@@ -4531,7 +4529,7 @@ def run_unit_tests(verbose: bool = True) -> Tuple[int, List[Dict]]:
                 v = iv[comp][key]
                 assert abs(v - ref) < 1e-6, (s, comp, key, v, ref)
                 msgs.append(f"{s}.{comp}.{key}={v:.4f}")
-        return "reproduz v4: " + "; ".join(msgs)
+        return "reproduz a referência: " + "; ".join(msgs)
 
     def t_omega():
         rng = np.random.default_rng(11)
@@ -4585,7 +4583,7 @@ def run_unit_tests(verbose: bool = True) -> Tuple[int, List[Dict]]:
         ("T06 direção da assimetria em D (efeito piso)", t_skew_d),
         ("T07 Cenário G: entrada idêntica a B e critério não monotônico", t_g_isolation),
         ("T08 invariância do Brier-base entre K=2 e K=3", t_base_invariance),
-        ("T09 regressão: caminho l2 fixo reproduz audit_results_v4.json", t_v4_regression),
+        ("T09 regressão: caminho l2 fixo reproduz os valores de referência da versão anterior", t_v4_regression),
         ("T10 ômega total via PAF iterada (não PCA)", t_omega),
         ("T11 Ruscio & Kaczetow reduz o RMSR da correlação reproduzida", t_rk),
         ("T12 parâmetros do DGP e oráculo de Bayes", t_oracle),
@@ -4605,13 +4603,13 @@ def run_unit_tests(verbose: bool = True) -> Tuple[int, List[Dict]]:
         if verbose:
             print(f"[{status}] {name} ({dt:.1f} s) — {detail}", flush=True)
     if verbose:
-        print(f"[v5] Testes: {len(tests) - n_fail}/{len(tests)} aprovados.", flush=True)
+        print(f"[auditoria] Testes: {len(tests) - n_fail}/{len(tests)} aprovados.", flush=True)
     return n_fail, records
 
 
 def main():
     global B_MC, N_BOOT
-    parser = argparse.ArgumentParser(description="Auditoria da Clusterização em Dados Psicométricos (v5)")
+    parser = argparse.ArgumentParser(description="Auditoria da Clusterização em Dados Psicométricos (v1.1.0)")
     parser.add_argument("--out-dir", type=str, default=".", help="Diretório de saída (JSON, figuras, SCHEMA.md, requirements.txt)")
     parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1), help="Número de processos paralelos")
     parser.add_argument("--smoke-test", action="store_true", help="Validação rápida de todos os módulos (réplicas mínimas)")
@@ -4622,7 +4620,7 @@ def main():
     args = parser.parse_args()
 
     if args.run_tests:
-        _log("Executando suíte de testes v5 (--run-tests)...")
+        _log("Executando a suíte de testes (--run-tests)...")
         n_fail, _ = run_unit_tests(verbose=True)
         sys.exit(1 if n_fail else 0)
 
@@ -4660,7 +4658,7 @@ def main():
         timing[name] = round(time.time() - t0, 1)
         _log(f"Bloco '{name}' concluído em {timing[name]:.0f} s")
 
-    _log(f"Iniciando auditoria v5 (random_state={RANDOM_STATE}, workers={args.workers}, smoke_test={smoke})")
+    _log(f"Iniciando auditoria v1.1.0 (random_state={RANDOM_STATE}, workers={args.workers}, smoke_test={smoke})")
     _log(f"Backends ativos: {backend_info}")
 
     test_records = []
@@ -4718,7 +4716,7 @@ def main():
     toc("ademp", t0)
 
     t0 = tic()
-    _log(f"[7/12] LPA com BLRT e LMR-LRT (R={lpa_r}, B_BLRT={lpa_b})...")
+    _log(f"[7/12] LPA com BLRT (R={lpa_r}, B_BLRT={lpa_b})...")
     lpa_blrt = run_lpa_blrt_lmr_experiment(R=lpa_r, B_blrt=lpa_b, n_init=N_INIT_UNIFIED, n_workers=args.workers)
     toc("lpa_blrt_lmr", t0)
 
@@ -4754,7 +4752,7 @@ def main():
 
     summary = {
         "metadata": {
-            "version": "1.0.0",
+            "version": "1.1.0",
             "smoke_test": smoke,
             "random_state": RANDOM_STATE,
             "python_version": platform.python_version(),

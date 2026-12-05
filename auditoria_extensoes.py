@@ -697,6 +697,24 @@ def bloco_lpa(cfg, W):
     return out
 
 
+def tarefa_lpa_principal(args):
+    """Uma réplica da Tabela 3 com o código do script principal (BLRT com ajuste igual no observado e nas reamostras)."""
+    P = _principal()[0]
+    return P._lpa_blrt_lmr_single_rep(args)
+
+
+def bloco_lpa_principal(cfg, W):
+    """Refaz a Tabela 3 (LPA diag e tied, BLRT 1 vs 2 e 2 vs 3) sempre com o gerador principal."""
+    P = _principal()[0]
+    out = {}
+    for s_idx, cen in enumerate(("A", "B", "C", "D")):
+        t = [(cen, P.RANDOM_STATE + 80000 + 1000 * s_idx + r, 300, cfg["B_blrt"], P.N_INIT_UNIFIED)
+             for r in range(cfg["R_lpa_principal"])]
+        out[cen] = P.agregar_lpa_blrt(executar(tarefa_lpa_principal, t, W, f"lpa_principal {cen}"),
+                                      cfg["R_lpa_principal"])
+    return out
+
+
 def bloco_perda(cfg, W):
     out = {}
     for i, cen in enumerate(("B", "D")):
@@ -750,7 +768,7 @@ def bloco_ccfi(cfg, W):
 
 
 BLOCOS = {"tipo1": bloco_tipo1, "multifator": bloco_multifator, "separacao": bloco_separacao,
-          "lpa_cont": bloco_lpa, "perda": bloco_perda, "g_cortes": bloco_g, "ccfi": bloco_ccfi}
+          "lpa_cont": bloco_lpa, "lpa_principal": bloco_lpa_principal, "perda": bloco_perda, "g_cortes": bloco_g, "ccfi": bloco_ccfi}
 
 
 # ---------------------------------------------------------------------------
@@ -803,11 +821,22 @@ def md(res, cfg):
         L.append("")
     if "lpa_cont" in res:
         L += [f"## LPA tied, BLRT K = 1 vs. 2: Likert vs. contínuo (R = {cfg['R_lpa']}; B = {cfg['B_blrt']})", "",
-              "| Cenário | Versão | Rejeição BLRT | BIC tied K = 1 | |assimetria| máx. (mediana) |", "|---|---|---|---|---|"]
+              "| Cenário | Versão | Rejeição BLRT | BIC tied K = 1 | Assimetria absoluta máx. (mediana) |", "|---|---|---|---|---|"]
         for c, rv in res["lpa_cont"].items():
             for v, r in rv.items():
                 L.append(f"| {c} | {v} | {tp(r['rejeicao_blrt'])} | {tp(r['bic_tied_k1'])} | "
                          f"{br(r['max_abs_skew']['mediana'], 2)} |")
+        L.append("")
+    if "lpa_principal" in res:
+        L += [f"## LPA no gerador principal, BLRT com ajuste igual no observado e nas reamostras (R = {cfg['R_lpa_principal']}; B = {cfg['B_blrt']})", "",
+              "| Cenário | Especificação | BLRT 1 vs. 2 | BLRT 2 vs. 3 | K escolhido pelo BLRT (1 / 2 / 3) |",
+              "|---|---|---|---|---|"]
+        for c, rc in res["lpa_principal"].items():
+            for cov_t, r in rc.items():
+                kp = r["selected_k_blrt_prop"]
+                f = lambda x: f"{br(x['reject_rate_blrt'], 1, True)} ({br(x['mcse_blrt'], 1, True)})"
+                L.append(f"| {c} | {cov_t} | {f(r['1_vs_2'])} | {f(r['2_vs_3'])} | "
+                         f"{br(kp['1'], 0, True)} / {br(kp['2'], 0, True)} / {br(kp['3'], 0, True)} |")
         L.append("")
     if "perda" in res:
         L += [f"## Perda decisória em {cfg['R_perda']} bancos (Δ = 22D − K-Means; negativo favorece o 22D)", "",
@@ -912,10 +941,11 @@ def main():
         sys.exit(0 if run_tests() else 1)
     cfg = {"B": 200, "B_blrt": 100, "R_tipo1": 500, "R_multi": 500, "R_sep": 200,
            "grade_delta": [1.0, 1.5, 2.0, 2.5, 3.0, 4.0], "R_lpa": 200, "R_perda": 100,
-           "R_g": 100, "cortes_g": [50, 67, 80, 90], "R_ccfi": 100, "n_comp_ccfi": 25}
+           "R_g": 100, "cortes_g": [50, 67, 80, 90], "R_ccfi": 100, "n_comp_ccfi": 25,
+           "R_lpa_principal": 100}
     if a.smoke_test:
         cfg.update(B=19, B_blrt=9, R_tipo1=4, R_multi=4, R_sep=4, R_lpa=4, R_perda=4, R_g=4,
-                   R_ccfi=4, n_comp_ccfi=3, grade_delta=[1.0, 3.0])
+                   R_ccfi=4, n_comp_ccfi=3, grade_delta=[1.0, 3.0], R_lpa_principal=2)
     os.makedirs(a.out_dir, exist_ok=True)
     caminho = os.path.join(a.out_dir, "resultados_extensoes.json")
     res = json.load(open(caminho, encoding="utf-8")) if os.path.exists(caminho) else {}
