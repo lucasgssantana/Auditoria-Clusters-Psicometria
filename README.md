@@ -66,7 +66,7 @@ tabelas no formato do artigo.
 
 ## Como citar
 
-Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24853662
+Veja `CITATION.cff`. Arquivo no Zenodo - DOI: 10.5281/zenodo.24860595
 
 ## Licença
 
