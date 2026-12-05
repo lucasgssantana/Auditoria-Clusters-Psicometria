@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Auditoria Reproduzível da Clusterização em Dados Psicométricos (v1.1.0)
+Auditoria Reproduzível da Clusterização em Dados Psicométricos (v1.0.1)
 ===================================================================
 "Quando os clusters enganam: um protocolo reproduzível de auditoria da
 clusterização em dados psicométricos avaliado por simulação".
@@ -3236,7 +3236,7 @@ Chaves iniciadas por `_` são internas e nunca são exportadas.
 - **Resumo multi-réplica** (`_summ`): `R`, `median`, `q25`, `q75`, `mean`, `sd`, `mcse_mean`, `mcse_median`.
 
 ## 1. `metadata`
-- `version` (`"1.1.0"`), `smoke_test` (`bool`), `random_state` (42), `python_version`, `platform`.
+- `version` (`"1.0.1"`), `smoke_test` (`bool`), `random_state` (42), `python_version`, `platform`.
 - `backends`: `gmm_backend`, `rf_backend`, `ridge_backend`, `treeshap_backend`, `nested_cv_backend`
   (`"sklearn RidgeCV + LogisticRegressionCV"` ou `"numpy_inner_cv"`), `nonlinear_backend`
   (`"sklearn HistGradientBoosting"` ou `"numpy_exact_cart_rf"`).
@@ -3340,7 +3340,7 @@ Chaves iniciadas por `_` são internas e nunca são exportadas.
 ## 10. `lpa_blrt_lmr`
 - `config`: `R` (100), `B_blrt` (100), `n_init`, `n`, `p`.
 - `scenarios.{A|B|C|D}.{diag|tied}`: `{1_vs_2|2_vs_3}.{reject_rate_blrt, mcse_blrt}`,
-  `selected_k_blrt_prop`. (O LMR-LRT foi retirado na v1.1.0: a versão anterior usava uma referência qui-quadrado que não é a de Lo et al., 2001.)
+  `selected_k_blrt_prop`. (O LMR-LRT foi retirado na v1.0.1: a versão anterior usava uma referência qui-quadrado que não é a de Lo et al., 2001.)
 
 ## 11. `sensitivity_np` (Tabela S1)
 - `config`, `config_n1000`.
@@ -3525,7 +3525,7 @@ def _sample_from_gmm_params(gmm_fit: Dict, n: int, rng: np.random.Generator) -> 
 def _lpa_blrt_lmr_single_rep(args: Tuple) -> Dict:
     """Uma réplica de LPA (diag e tied) com BLRT para K=1 vs 2 e K=2 vs 3.
 
-    v1.1.0: o ajuste observado e os ajustes nas reamostras usam a mesma função e as mesmas
+    v1.0.1: o ajuste observado e os ajustes nas reamostras usam a mesma função e as mesmas
     configurações (n_init, max_iter, tol, reg_covar). O LMR-LRT foi retirado: a versão anterior
     comparava a estatística ajustada a um qui-quadrado com gl = diferença de parâmetros, o que
     não é a distribuição de referência de Lo, Mendell e Rubin (2001)."""
@@ -4609,7 +4609,7 @@ def run_unit_tests(verbose: bool = True) -> Tuple[int, List[Dict]]:
 
 def main():
     global B_MC, N_BOOT
-    parser = argparse.ArgumentParser(description="Auditoria da Clusterização em Dados Psicométricos (v1.1.0)")
+    parser = argparse.ArgumentParser(description="Auditoria da Clusterização em Dados Psicométricos (v1.0.1)")
     parser.add_argument("--out-dir", type=str, default=".", help="Diretório de saída (JSON, figuras, SCHEMA.md, requirements.txt)")
     parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1), help="Número de processos paralelos")
     parser.add_argument("--smoke-test", action="store_true", help="Validação rápida de todos os módulos (réplicas mínimas)")
@@ -4658,7 +4658,7 @@ def main():
         timing[name] = round(time.time() - t0, 1)
         _log(f"Bloco '{name}' concluído em {timing[name]:.0f} s")
 
-    _log(f"Iniciando auditoria v1.1.0 (random_state={RANDOM_STATE}, workers={args.workers}, smoke_test={smoke})")
+    _log(f"Iniciando auditoria v1.0.1 (random_state={RANDOM_STATE}, workers={args.workers}, smoke_test={smoke})")
     _log(f"Backends ativos: {backend_info}")
 
     test_records = []
@@ -4752,7 +4752,7 @@ def main():
 
     summary = {
         "metadata": {
-            "version": "1.1.0",
+            "version": "1.0.1",
             "smoke_test": smoke,
             "random_state": RANDOM_STATE,
             "python_version": platform.python_version(),

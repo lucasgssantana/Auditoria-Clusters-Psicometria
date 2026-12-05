@@ -53,7 +53,7 @@ Um bloco isolado das simulações complementares pode ser rodado com `--blocos`,
 Cada execução grava um JSON e, nas simulações complementares, `tabelas_extensoes.md` com as
 tabelas no formato do artigo.
 
-## Mudanças na versão 1.1.0
+## Mudanças na versão 1.0.1
 
 - **LMR-LRT retirado.** A versão 1.0.0 comparava a estatística ajustada a um qui-quadrado com gl igual à
   diferença de parâmetros, que não é a distribuição de referência de Lo, Mendell e Rubin (2001).
@@ -66,7 +66,7 @@ tabelas no formato do artigo.
 
 ## Como citar
 
-Veja `CITATION.cff`. Arquivo no Zenodo - DOI: 10.5281/zenodo.24860595
+Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24860595
 
 ## Licença
 
