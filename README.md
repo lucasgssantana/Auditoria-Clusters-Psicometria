@@ -109,7 +109,7 @@ tabelas no formato do artigo.
 
 ## Como citar
 
-Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24860595
+Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24906568
 
 ## Licença
 
