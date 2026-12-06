@@ -1,0 +1,99 @@
+{
+ "comando": "rodadas_parecer.py --workers 4 --out-dir saida --blocos c2",
+ "parametros": {
+  "R": 100,
+  "R_ccfi": 100,
+  "n_comp_ccfi": 25,
+  "B": 200,
+  "R_sep": 200,
+  "R_nulo": 500,
+  "grade_delta": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0
+  ],
+  "R_forma": 100,
+  "R_c2": 200,
+  "R_m3": 100,
+  "R_forma_fator": 200,
+  "_out": "saida"
+ },
+ "tempo_s": {
+  "m9": 4.9,
+  "m1": 19.9,
+  "m10": 8.0,
+  "forma": 2.1,
+  "c4": 1837.7,
+  "m4": 1812.5,
+  "c2": 1959.8
+ },
+ "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+ "plataforma": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "nucleos": 4,
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "pandas": "3.1.1",
+ "sklearn": "1.9.1",
+ "blas": [
+  {
+   "user_api": "openmp",
+   "internal_api": "openmp",
+   "num_threads": 1,
+   "prefix": "libgomp",
+   "filepath": "/tmp/venv/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+   "version": null
+  },
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "filepath": "/tmp/venv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+   "version": "0.3.31.dev",
+   "threading_layer": "pthreads",
+   "architecture": "SkylakeX"
+  },
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "filepath": "/tmp/venv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+   "version": "0.3.34.106.0",
+   "threading_layer": "pthreads",
+   "architecture": "SkylakeX"
+  }
+ ],
+ "codigo_sha256": {
+  "auditoria_clusterizacao_psicometrica.py": "0495ee64df749aa16a59e5a172dd17896fe92a7fc23abcdddc6bddd8dda92764",
+  "auditoria_extensoes.py": "b66ed40459a957bec1c0d0dbf93b6fd8d1b1d9b5ee5d14cd494ff6b38237d865",
+  "rodadas_parecer.py": "66640ed36804426099d95ec6042e65aaa84443d8b185a9fc5966d627e3d89835"
+ },
+ "saidas_sha256": {
+  "brutos_c2.json": "dac7804ba3a93ef1a302d701e4bcd964601454ec8a68bc23075400fa840862a4",
+  "brutos_c4.json": "30b43c262613a9a56c03af4ea12db7bda2d4c22efb95997db342bc4888c69af0",
+  "brutos_forma.json": "ae41db6e05931f59a90268098cb73db09ebd4becc7865db2c0aba063d9608a99",
+  "brutos_m1.json": "affdc7400d94025a2ecca4b5c9d8fc42b00e6326015be1f08b4aafc1da5fe624",
+  "brutos_m10.json": "3a34302cd3238d7af440117c43050ce9c666c044c06baeee0fa6ae37368d91aa",
+  "brutos_m4.json": "e1755c29138355f79276e8a570c7601fc1e9256409f9b02107f544a3b1bed7dd",
+  "brutos_m9.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "c4_parcial_delta_0.json": "fe2a4f120db91c82d391a91e7c91d499760c5b3226c33a069d082be75cc02d55",
+  "c4_parcial_delta_1.5.json": "453053adecde907e36251d73acff17e7c3e68122c0cea2c1ffa87ee942d1c088",
+  "c4_parcial_delta_1.json": "0aedcf278ac9d005c5c579d7882860d5fd992ece477938f7f2fd7c4ab37c0924",
+  "c4_parcial_delta_2.5.json": "13f2fe0007777492095c9b278ae245ac58d7114278b084bca2de0477cfabefe0",
+  "c4_parcial_delta_2.json": "f8c5aa5b84f9328ad7dd0a9c6e66ee3d7833b33b59c01467e4fb7d8bb653d6d7",
+  "c4_parcial_delta_3.json": "9e123e32c2ee87a1212128fe5ac7e318c6bb68ac35dc1c37243643d8e52fb9fa",
+  "c4_parcial_delta_4.json": "fe5b5a7326266f7a8fcd3d8859be986e978c9be3f70fa96799d5e8277e26430a",
+  "resumo_c2.json": "d4a63981c6675e0cb96f8ac93913dca15e501279ad5b64353ead3a93000a3191",
+  "resumo_c4.json": "c5169ca8027626935f242312436eaed6d70435fdfad5756fb6046f132659a630",
+  "resumo_forma.json": "abe6a847c5abdf8bd839d31dfb2a691db5c93ae0774c0e55dc1f35937798f79a",
+  "resumo_m1.json": "434257c58149de98ff99b1c85ad0e8edbf13ac565cb31671b6cc4acf5f5d4344",
+  "resumo_m10.json": "ae83f602ec036186f0d81cca90a8b97f615e774c1d8d4c4eec4b1b9bfe68ee2a",
+  "resumo_m4.json": "5aa65b6e04209330cba2bd376c36c6cb80de29d76aab2b46e422f0076edbae3c",
+  "resumo_m9.json": "9680893908af7400bbbec70f5e2c324d35c7d7269e652752b98c25e012ace829"
+ }
+}

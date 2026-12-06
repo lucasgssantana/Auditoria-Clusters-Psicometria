@@ -1,0 +1,77 @@
+{
+ "comando": "rodadas_parecer.py --workers 8 --out-dir C:\\Users\\Comp\\Downloads\\rodadas_parecer\\saida_pc --blocos forma_fator,m3",
+ "parametros": {
+  "R": 100,
+  "R_ccfi": 100,
+  "n_comp_ccfi": 25,
+  "B": 200,
+  "R_sep": 200,
+  "R_nulo": 500,
+  "grade_delta": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0
+  ],
+  "R_forma": 100,
+  "R_c2": 200,
+  "R_m3": 100,
+  "R_forma_fator": 200,
+  "_out": "C:\\Users\\Comp\\Downloads\\rodadas_parecer\\saida_pc"
+ },
+ "tempo_s": {
+  "forma_fator": 8854.8,
+  "m3": 9346.4
+ },
+ "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+ "plataforma": "Windows-11-10.0.26300-SP0",
+ "cpu": "Intel64 Family 6 Model 165 Stepping 3, GenuineIntel",
+ "nucleos": 12,
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "pandas": "3.1.1",
+ "sklearn": "1.9.1",
+ "blas": [
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "filepath": "C:\\Users\\Comp\\AppData\\Roaming\\Python\\Python315\\site-packages\\numpy.libs\\libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+   "version": "0.3.34.106.0",
+   "threading_layer": "pthreads",
+   "architecture": "Haswell"
+  },
+  {
+   "user_api": "blas",
+   "internal_api": "openblas",
+   "num_threads": 1,
+   "prefix": "libscipy_openblas",
+   "filepath": "C:\\Users\\Comp\\AppData\\Roaming\\Python\\Python315\\site-packages\\scipy.libs\\libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+   "version": "0.3.31.dev",
+   "threading_layer": "pthreads",
+   "architecture": "Haswell"
+  },
+  {
+   "user_api": "openmp",
+   "internal_api": "openmp",
+   "num_threads": 1,
+   "prefix": "vcomp",
+   "filepath": "C:\\Users\\Comp\\AppData\\Roaming\\Python\\Python315\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+   "version": null
+  }
+ ],
+ "codigo_sha256": {
+  "auditoria_clusterizacao_psicometrica.py": "0495ee64df749aa16a59e5a172dd17896fe92a7fc23abcdddc6bddd8dda92764",
+  "auditoria_extensoes.py": "b66ed40459a957bec1c0d0dbf93b6fd8d1b1d9b5ee5d14cd494ff6b38237d865",
+  "rodadas_parecer.py": "66640ed36804426099d95ec6042e65aaa84443d8b185a9fc5966d627e3d89835"
+ },
+ "saidas_sha256": {
+  "brutos_forma_fator.json": "d301e534d74ab3f6347adf4dd8492b570ab865f69a4ed2bfa5b7c4166051e350",
+  "brutos_m3.json": "e28ecc89712e2946a96c01a8466893aeb80bf2e0aea3de929112c628361c355b",
+  "resumo_forma_fator.json": "e54797622f69b77a927d29ba646852d3a00da48460f23b4d4e16c09608ecfc2c",
+  "resumo_m3.json": "5aedd996584ce2e447b7e5a4cb4fde19902369923865d2879ce1ae83a5847380"
+ }
+}

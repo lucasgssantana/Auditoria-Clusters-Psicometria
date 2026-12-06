@@ -1,0 +1,207 @@
+{
+ "casos_k2_reproduzidos": [
+  {
+   "profile": "Discordância (Cluster 1 / Critério Baixo)",
+   "id_registro": 1035,
+   "cluster_km2": 1,
+   "dass_total": 36.0,
+   "silhouette_i": 0.2183298021554947,
+   "margin_m_x": 14.83067134210669,
+   "abs_margin": 14.83067134210669,
+   "oob_flip_rate": 0.0
+  },
+  {
+   "profile": "Discordância (Cluster 0 / Critério Alto)",
+   "id_registro": 1200,
+   "cluster_km2": 0,
+   "dass_total": 104.0,
+   "silhouette_i": 0.01250093337148428,
+   "margin_m_x": -0.8862086004552975,
+   "abs_margin": 0.8862086004552975,
+   "oob_flip_rate": 0.4523809523809524
+  },
+  {
+   "profile": "Caso de Fronteira Geométrica",
+   "id_registro": 1014,
+   "cluster_km2": 1,
+   "dass_total": 8.0,
+   "silhouette_i": 0.006087698042392731,
+   "margin_m_x": 0.8526560597185274,
+   "abs_margin": 0.8526560597185274,
+   "oob_flip_rate": 0.3548387096774194
+  },
+  {
+   "profile": "Caso Instável em Bootstrap OOB",
+   "id_registro": 1021,
+   "cluster_km2": 0,
+   "dass_total": 90.0,
+   "silhouette_i": 0.02395710162818432,
+   "margin_m_x": -1.3265805898838123,
+   "abs_margin": 1.3265805898838123,
+   "oob_flip_rate": 0.5333333333333333
+  }
+ ],
+ "casos_k3": [
+  {
+   "perfil": "Discordância (cluster de DASS mais alta / critério baixo)",
+   "id_registro": 1195,
+   "classe_verdadeira": 1,
+   "cluster_km2": 1,
+   "cluster_km3": 2,
+   "segundo_centro_km3": 1,
+   "dass_total": 60.0,
+   "silhueta_k3": 0.43206775188446045,
+   "margem_k3": 31.290337502867736,
+   "troca_oob_k3": 0.0
+  },
+  {
+   "perfil": "Discordância (cluster de DASS mais baixa / critério alto)",
+   "id_registro": 1012,
+   "classe_verdadeira": 2,
+   "cluster_km2": 0,
+   "cluster_km3": 0,
+   "segundo_centro_km3": 1,
+   "dass_total": 88.0,
+   "silhueta_k3": 0.04527314379811287,
+   "margem_k3": 1.7789715285761432,
+   "troca_oob_k3": 0.17647058823529413
+  },
+  {
+   "perfil": "Fronteira geométrica (menor margem K = 3)",
+   "id_registro": 1182,
+   "classe_verdadeira": 2,
+   "cluster_km2": 0,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 0,
+   "dass_total": 42.0,
+   "silhueta_k3": -0.0375104695558548,
+   "margem_k3": 0.10462077170851636,
+   "troca_oob_k3": 0.6538461538461539
+  },
+  {
+   "perfil": "Instável em bootstrap OOB (K = 3)",
+   "id_registro": 1099,
+   "classe_verdadeira": 1,
+   "cluster_km2": 1,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 2,
+   "dass_total": 82.0,
+   "silhueta_k3": -0.03319932892918587,
+   "margem_k3": 0.3140057849771214,
+   "troca_oob_k3": 0.5641025641025641
+  }
+ ],
+ "casos_k2_vistos_em_k3": [
+  {
+   "perfil": "Discordância (Cluster 1 / Critério Baixo)",
+   "id_registro": 1035,
+   "classe_verdadeira": 2,
+   "cluster_km2": 1,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 2,
+   "dass_total": 36.0,
+   "silhueta_k3": 0.1520548313856125,
+   "margem_k3": 8.667693099607785,
+   "troca_oob_k3": 0.0,
+   "silhueta_k2": 0.2183298021554947,
+   "margem_k2": 14.83067134210669,
+   "troca_oob_k2": 0.0
+  },
+  {
+   "perfil": "Discordância (Cluster 0 / Critério Alto)",
+   "id_registro": 1200,
+   "classe_verdadeira": 2,
+   "cluster_km2": 0,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 0,
+   "dass_total": 104.0,
+   "silhueta_k3": 0.4770088791847229,
+   "margem_k3": 32.35186723632804,
+   "troca_oob_k3": 0.0,
+   "silhueta_k2": 0.01250093337148428,
+   "margem_k2": -0.8862086004552975,
+   "troca_oob_k2": 0.4523809523809524
+  },
+  {
+   "perfil": "Caso de Fronteira Geométrica",
+   "id_registro": 1014,
+   "classe_verdadeira": 0,
+   "cluster_km2": 1,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 0,
+   "dass_total": 8.0,
+   "silhueta_k3": 0.341955304145813,
+   "margem_k3": 26.409055359838376,
+   "troca_oob_k3": 0.0,
+   "silhueta_k2": 0.006087698042392731,
+   "margem_k2": 0.8526560597185274,
+   "troca_oob_k2": 0.3548387096774194
+  },
+  {
+   "perfil": "Caso Instável em Bootstrap OOB",
+   "id_registro": 1021,
+   "classe_verdadeira": 2,
+   "cluster_km2": 0,
+   "cluster_km3": 1,
+   "segundo_centro_km3": 0,
+   "dass_total": 90.0,
+   "silhueta_k3": 0.41253867745399475,
+   "margem_k3": 29.703651653646233,
+   "troca_oob_k3": 0.0,
+   "silhueta_k2": 0.02395710162818432,
+   "margem_k2": -1.3265805898838123,
+   "troca_oob_k2": 0.5333333333333333
+  }
+ ],
+ "media_dass_por_cluster_k3": {
+  "0": 24.235294117647058,
+  "1": 66.48979591836735,
+  "2": 97.64
+ },
+ "media_dass_por_classe_verdadeira": {
+  "verdadeira_0": 21.46,
+  "verdadeira_1": 97.74,
+  "verdadeira_2": 68.32
+ },
+ "tabela_classe_x_km2": {
+  "verdadeira_0": {
+   "km2_0": 99,
+   "km2_1": 1
+  },
+  "verdadeira_1": {
+   "km2_0": 0,
+   "km2_1": 100
+  },
+  "verdadeira_2": {
+   "km2_0": 48,
+   "km2_1": 52
+  }
+ },
+ "tabela_classe_x_km3": {
+  "verdadeira_0": {
+   "km3_0": 95,
+   "km3_1": 5,
+   "km3_2": 0
+  },
+  "verdadeira_1": {
+   "km3_0": 0,
+   "km3_1": 1,
+   "km3_2": 99
+  },
+  "verdadeira_2": {
+   "km3_0": 7,
+   "km3_1": 92,
+   "km3_2": 1
+  }
+ },
+ "ari_k3_vs_gt": 0.867220815284617,
+ "ari_k2_vs_gt": 0.43314882683335704,
+ "boot_k3": {
+  "ari_inbag_mean": 0.9683834960612545,
+  "ari_inbag_sd": 0.033768735475902284,
+  "ari_inbag_median": 0.980260397827128,
+  "ari_oob_mean": 0.96833314315987,
+  "ari_oob_sd": 0.02856913566914481,
+  "ari_oob_median": 0.9728789431244901
+ }
+}

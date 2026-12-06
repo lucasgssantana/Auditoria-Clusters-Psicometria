@@ -6,6 +6,6 @@ authors:
     given-names: "Lucas Gabriel Silva de"
 license: MIT
 repository-code: "https://github.com/lucasgssantana/Auditoria-Clusters-Psicometria"
-version: "1.0.1"
-date-released: "2026-12-05"
+version: "1.1.0"
+date-released: "2026-12-06"
 doi: "10.5281/zenodo.24860595"
