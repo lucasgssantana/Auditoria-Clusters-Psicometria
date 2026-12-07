@@ -1,0 +1,1328 @@
+{
+ "config": {
+  "limiares": [
+   0.0,
+   0.1,
+   0.2
+  ],
+  "alfa_fisher_unilateral": 0.05,
+  "itens_controle": [
+   "LESS_7",
+   "LESS_8",
+   "LESS_15",
+   "LESS_16"
+  ],
+  "n_itens": {
+   "controles": 4,
+   "substantivos": 70,
+   "reversos_substantivos": 17,
+   "reversos_controle": 2
+  },
+  "sementes": "n = 300: 42 + 1000·(cenário) + r (Tabela 2); n = 1000: 95000/96000/97000/98000 + r (Tabela S1)",
+  "identidade": "r item-resto do item sem inversão = -r do item corretamente invertido"
+ },
+ "A_n300": {
+  "R": 100,
+  "r_critico_fisher": 0.09515532176763816,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": -0.0008940024588301699,
+   "substantivos": 0.493822340570485
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.09042974737051857,
+   "substantivos": 0.24052597875101125
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.51,
+     "mcse": 0.024994999499899976
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.78,
+     "mcse": 0.04142463035441595
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.78,
+     "mcse": 0.04142463035441595
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.49,
+     "mcse": 0.03534826728426727
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.955,
+     "mcse": 0.010365206220813944
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0005714285714285715,
+     "mcse": 0.0002856326413960838
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.02,
+     "mcse": 0.014
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.965,
+     "mcse": 0.012995191418367032
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.026,
+     "mcse": 0.0019020289918174973
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.68,
+     "mcse": 0.0466476151587624
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.045,
+     "mcse": 0.01036520622081394
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.09,
+     "mcse": 0.02861817604250837
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.09,
+     "mcse": 0.02861817604250837
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 0.9988235294117647,
+     "mcse": 0.0008314008395439136
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.06,
+     "mcse": 0.016792855623746664
+    }
+   }
+  }
+ },
+ "A_n1000": {
+  "R": 50,
+  "r_critico_fisher": 0.05204596677287256,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": 0.004980776868464707,
+   "substantivos": 0.49195190727067706
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.05610206579947462,
+   "substantivos": 0.2344267651012489
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.46,
+     "mcse": 0.035242020373412196
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.7,
+     "mcse": 0.06480740698407861
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.7,
+     "mcse": 0.06480740698407861
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.54,
+     "mcse": 0.04983974317750845
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.012,
+     "mcse": 0.0018404968273345575
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.32,
+     "mcse": 0.06596969000988256
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.06,
+     "mcse": 0.016792855623746664
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.12,
+     "mcse": 0.04595650117230423
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.12,
+     "mcse": 0.04595650117230423
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.07,
+     "mcse": 0.02551470164434615
+    }
+   }
+  }
+ },
+ "B_n300": {
+  "R": 100,
+  "r_critico_fisher": 0.09515532176763816,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": 0.019001710364011402,
+   "substantivos": 0.833802160024371
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.09026375020624773,
+   "substantivos": 0.6444358345751411
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.34,
+     "mcse": 0.02368543856465402
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.57,
+     "mcse": 0.04950757517794625
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.57,
+     "mcse": 0.04950757517794625
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.66,
+     "mcse": 0.03349626844888845
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.955,
+     "mcse": 0.010365206220813944
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.96,
+     "mcse": 0.013856406460551024
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.05,
+     "mcse": 0.010897247358851683
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.1,
+     "mcse": 0.030000000000000002
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.1,
+     "mcse": 0.030000000000000002
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.055,
+     "mcse": 0.016120638945153507
+    }
+   }
+  }
+ },
+ "B_n1000": {
+  "R": 50,
+  "r_critico_fisher": 0.05204596677287256,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": 0.016425418616813996,
+   "substantivos": 0.8307633491735775
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.0358519103069858,
+   "substantivos": 0.6469493184681728
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.3,
+     "mcse": 0.0324037034920393
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.56,
+     "mcse": 0.07019971509913697
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.56,
+     "mcse": 0.07019971509913697
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.7,
+     "mcse": 0.045825756949558406
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.99,
+     "mcse": 0.007035623639735147
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.01,
+     "mcse": 0.007035623639735145
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.02,
+     "mcse": 0.01979898987322333
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.02,
+     "mcse": 0.01979898987322333
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.17,
+     "mcse": 0.0375632799419859
+    }
+   }
+  }
+ },
+ "C_n300": {
+  "R": 100,
+  "r_critico_fisher": 0.09515532176763816,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": -0.0088739122682072,
+   "substantivos": 0.6427941675660818
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.0907575566126916,
+   "substantivos": 0.4868310142310486
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.565,
+     "mcse": 0.024787849846245234
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.82,
+     "mcse": 0.0384187454245971
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.82,
+     "mcse": 0.0384187454245971
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.435,
+     "mcse": 0.03505531343462785
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.975,
+     "mcse": 0.007806247497998001
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.975,
+     "mcse": 0.011039701082909813
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.04,
+     "mcse": 0.009797958971132711
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.08,
+     "mcse": 0.027129319932501072
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.08,
+     "mcse": 0.027129319932501072
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.03,
+     "mcse": 0.012062338081814818
+    }
+   }
+  }
+ },
+ "C_n1000": {
+  "R": 50,
+  "r_critico_fisher": 0.05204596677287256,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": 0.0030169263634837696,
+   "substantivos": 0.65169260818996
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.04397938893963799,
+   "substantivos": 0.49948825881038594
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.45,
+     "mcse": 0.03517811819867572
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.74,
+     "mcse": 0.06203224967708329
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.74,
+     "mcse": 0.06203224967708329
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.55,
+     "mcse": 0.049749371855330994
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.03,
+     "mcse": 0.012062338081814818
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.06,
+     "mcse": 0.03358571124749333
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.06,
+     "mcse": 0.03358571124749333
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.06,
+     "mcse": 0.023748684174075833
+    }
+   }
+  }
+ },
+ "D_n300": {
+  "R": 100,
+  "r_critico_fisher": 0.09515532176763816,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": -0.001151945337670531,
+   "substantivos": 0.4852610582308675
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.08984510343467471,
+   "substantivos": 0.22736232473462695
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.505,
+     "mcse": 0.02499874996874844
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.74,
+     "mcse": 0.04386342439892262
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.74,
+     "mcse": 0.04386342439892262
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.495,
+     "mcse": 0.03535357124817803
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.965,
+     "mcse": 0.009188987974744557
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.99,
+     "mcse": 0.009949874371066205
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0025714285714285713,
+     "mcse": 0.0006053117645986372
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.09,
+     "mcse": 0.02861817604250837
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.99,
+     "mcse": 0.009949874371066205
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.965,
+     "mcse": 0.012995191418367032
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.033,
+     "mcse": 0.002135114583743525
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.8,
+     "mcse": 0.04
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 400,
+     "taxa": 0.045,
+     "mcse": 0.01036520622081394
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 100,
+     "taxa": 0.09,
+     "mcse": 0.02861817604250837
+    },
+    "falso_alarme_substantivos": {
+     "R": 7000,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 100,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 100,
+     "taxa": 0.09,
+     "mcse": 0.02861817604250837
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 1700,
+     "taxa": 0.9964705882352941,
+     "mcse": 0.0014383313488207843
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 200,
+     "taxa": 0.035,
+     "mcse": 0.012995191418367026
+    }
+   }
+  }
+ },
+ "D_n1000": {
+  "R": 50,
+  "r_critico_fisher": 0.05204596677287256,
+  "itens_nan": 0,
+  "r_mediano": {
+   "controles_lambda_005": 0.002180721252392851,
+   "substantivos": 0.4868199053938618
+  },
+  "r_q05": {
+   "controles_lambda_005": -0.05724131745732109,
+   "substantivos": 0.2334919225597773
+  },
+  "regras": {
+   "r_menor_0.00": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.48,
+     "mcse": 0.03532704346531139
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.64,
+     "mcse": 0.06788225099390856
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.64,
+     "mcse": 0.06788225099390856
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.52,
+     "mcse": 0.049959983987187186
+    }
+   },
+   "r_menor_0.10": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_menor_0.20": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.011428571428571429,
+     "mcse": 0.0017966603291085434
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.36,
+     "mcse": 0.06788225099390856
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 1.0,
+     "mcse": 0.0
+    }
+   },
+   "r_signif_negativo": {
+    "falso_alarme_controles_lambda_005": {
+     "R": 200,
+     "taxa": 0.08,
+     "mcse": 0.01918332609325088
+    },
+    "bancos_com_algum_falso_alarme_controles_lambda_005": {
+     "R": 50,
+     "taxa": 0.14,
+     "mcse": 0.04907137658554119
+    },
+    "falso_alarme_substantivos": {
+     "R": 3500,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_substantivos": {
+     "R": 50,
+     "taxa": 0.0,
+     "mcse": 0.0
+    },
+    "bancos_com_algum_falso_alarme_74_itens": {
+     "R": 50,
+     "taxa": 0.14,
+     "mcse": 0.04907137658554119
+    },
+    "deteccao_omissao_inversao_substantivos": {
+     "R": 850,
+     "taxa": 1.0,
+     "mcse": 0.0
+    },
+    "deteccao_omissao_inversao_controles": {
+     "R": 100,
+     "taxa": 0.08,
+     "mcse": 0.027129319932501072
+    }
+   }
+  }
+ }
+}

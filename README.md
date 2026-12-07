@@ -4,6 +4,8 @@ Código, resultados e roteiro de reprodução do artigo *"Protocolo computaciona
 auditoria de aprendizado de máquina não supervisionado: estudo de simulação ADEMP com dados
 psicométricos sintéticos em escalas Likert"* (versão anterior: *"Quando os clusters enganam"*).
 
+O histórico de versões, com o DOI de cada release, está em `CHANGELOG.md`.
+
 Todos os dados são sintéticos e gerados por semente fixa (`random_state = 42`). Não há dados de
 participantes humanos.
 
@@ -13,7 +15,8 @@ participantes humanos.
 |---|---|
 | `auditoria_clusterizacao_psicometrica.py` | Protocolo em cinco estágios e todas as simulações das Tabelas 1–8 e S1–S4 e das Figuras 1–5 e S1. |
 | `auditoria_extensoes.py` | Simulações complementares da Seção 3.6 (Erro Tipo I com R = 500, contínuos multifatoriais, curva de poder por separação, LPA Likert vs. contínuo, perda replicada, cortes de `y_bin` em G e análogo do CCFI). |
-| `rodadas_parecer.py` | Rodadas complementares pedidas na revisão (versão 1.1.0). Importa os dois scripts acima sem alterá-los e usa as mesmas sementes; nenhum número já publicado muda. Blocos descritos abaixo. |
+| `rodadas_parecer.py` | Rodadas complementares pedidas na revisão (desde a release 1.0.2). Importa os dois scripts acima sem alterá-los e usa as mesmas sementes; nenhum número já publicado muda. Blocos descritos abaixo. |
+| `rodadas_parecer_2.py` | Segunda leva de rodadas (release 1.1.0): margens par a par com K = 3 no Cenário B, falsos alarmes da correlação item-resto e regras de Rubin/partição de consenso no Estágio 2. Importa os scripts acima sem alterá-los e usa as mesmas sementes. |
 | `validacao/validar_implementacoes.py` | Compara K-Means, silhueta e logística L2 próprios com o scikit-learn e exporta bancos para o R (Material Suplementar S5). |
 | `validacao/validar_lpa_mclust.R` | Compara o BLRT da LPA com o `mclustBootstrapLRT` do mclust. |
 | `ferramentas/checar_manuscrito.py` | Confere rastros de versão, tamanho do resumo, DOIs, micro-blocos idênticos ao código e marcas pendentes. |
@@ -23,6 +26,7 @@ participantes humanos.
 | `resultados/extensoes/` | Resultados das simulações complementares com o gerador da extensão (`tabelas_extensoes.md` e `resultados_extensoes.json`). |
 | `resultados/extensoes_principal/` | Mesmos blocos com o gerador principal e a Tabela 3 refeita (bloco `lpa_principal`). |
 | `resultados/rodadas_parecer/` | Saídas de `rodadas_parecer.py`: `brutos_<bloco>.json` (um registro por réplica), `resumo_<bloco>.json` e `manifesto.json` (comando, versões, CPU, BLAS e SHA-256 do código e das saídas). `saida/` foi rodada em Linux (4 processos); `saida_m6_prescott/`, em Linux com `OPENBLAS_CORETYPE=Prescott`; `saida_pc/`, em Windows 11 (8 processos). |
+| `resultados/rodadas_parecer_2/` | Saídas de `rodadas_parecer_2.py`, no mesmo formato. `saida/` traz os três blocos rodados em Linux (4 processos, *kernel* padrão do OpenBLAS); `saida_m13_prescott/` traz o bloco `m13` rodado com `OPENBLAS_CORETYPE=Prescott`, que reproduz o `m6` publicado e é a fonte dos números do artigo para esse bloco. |
 | `SCHEMA.md` | Descrição de cada campo do JSON. |
 | `requirements.txt` | Versões exatas dos pacotes. |
 
@@ -49,7 +53,7 @@ $env:PYTHONIOENCODING = "utf-8"
 | Validação contra o scikit-learn (S5) | `python validacao/validar_implementacoes.py` | alguns minutos |
 | Validação do BLRT contra o mclust (S5) | `Rscript validacao/validar_lpa_mclust.R` | ~10 min |
 
-### Rodadas da revisão (`rodadas_parecer.py`, versão 1.1.0)
+### Rodadas da revisão (`rodadas_parecer.py`, desde a release 1.0.2)
 
 | Bloco | O que estima | Onde está no artigo | Tempo medido |
 |---|---|---|---|
@@ -85,10 +89,34 @@ Um bloco isolado das simulações complementares pode ser rodado com `--blocos`,
 `python auditoria_extensoes.py --blocos tipo1,lpa_cont --workers 8 --out-dir saida_extensoes`
 (os blocos já gravados no mesmo `--out-dir` são preservados).
 
+### Segunda leva de rodadas (`rodadas_parecer_2.py`, release 1.1.0)
+
+| Bloco | O que estima | Onde está no artigo | Réplicas (tempo medido, 4 processos) |
+|---|---|---|---|
+| `m11` | Estágio 5 com K = 3 no Cenário B: margem de cada par de centroides, m_ab(x) = ‖z − μ_a‖² − ‖z − μ_b‖², decomposta exatamente e comparada com Ridge e RF (TreeSHAP) | Seções 3.4 e 4.3 | banco observado + 100, sementes 301000 + r (~17 min) |
+| `m12` | Falsos alarmes da triagem por correlação item-resto nos itens de controle (λ = 0,05) e detecção de inversão omitida, com as regras r < 0, r < 0,10, r < 0,20 e r significativamente negativo (Fisher z unilateral) | Seção 3.5 | 100 por cenário com n = 300 e 50 com n = 1.000 (~10 s) |
+| `m13` | Estágio 2 com regras de Rubin para as médias e partição de consenso (voto majoritário após alinhamento húngaro) | Seção 3.5 | as mesmas 100 réplicas de B do bloco `m6` (~25 s) |
+
+```powershell
+python rodadas_parecer_2.py --workers 8 --blocos m11,m12 --out-dir saida_rodadas_2
+$env:OPENBLAS_CORETYPE = "Prescott"; python rodadas_parecer_2.py --workers 8 --blocos m13 --out-dir saida_rodadas_2_m13_prescott; Remove-Item Env:OPENBLAS_CORETYPE
+```
+
+`m13` usa as mesmas sementes de `m6` e grava no campo `reproduz_m6` a maior diferença em relação a
+`resultados/rodadas_parecer/saida_m6_prescott/brutos_m6.json`; com `OPENBLAS_CORETYPE=Prescott` essa diferença é 0.
+
 Cada execução grava um JSON e, nas simulações complementares, `tabelas_extensoes.md` com as
 tabelas no formato do artigo.
 
 ## Mudanças na versão 1.1.0
+
+- Novo script `rodadas_parecer_2.py` (blocos `m11`, `m12` e `m13`) e suas saídas em
+  `resultados/rodadas_parecer_2/`. Nenhum script anterior foi alterado; nenhum número já publicado muda.
+- Numeração das versões corrigida: o conteúdo que este README chamava de "versão 1.1.0" foi publicado como
+  release **1.0.2**. A correspondência entre tags, commits e DOIs está em `CHANGELOG.md`.
+- `CITATION.cff` e `.zenodo.json` atualizados (título do artigo, DOI de todas as versões, ORCID).
+
+## Mudanças na versão 1.0.2
 
 - Novo script `rodadas_parecer.py`, com dez blocos de simulação pedidos na revisão (tabela acima), e suas
   saídas em `resultados/rodadas_parecer/`. Os scripts da versão 1.0.1 não mudaram.
@@ -109,7 +137,10 @@ tabelas no formato do artigo.
 
 ## Como citar
 
-Veja `CITATION.cff`. Arquivo no Zenodo: https://doi.org/10.5281/zenodo.24906568
+Veja `CITATION.cff`. Para citar o repositório como um todo, use o DOI de todas as versões
+(https://doi.org/10.5281/zenodo.24853661). Para citar a versão exata usada em um texto, use o DOI da
+release (lista em `CHANGELOG.md`); o preprint atual cita a release 1.0.2
+(https://doi.org/10.5281/zenodo.24906568).
 
 ## Licença
 
